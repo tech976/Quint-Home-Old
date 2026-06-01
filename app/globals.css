@@ -1,26 +1,336 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Quint Home — Brand Tokens
+ * Authoritative palette per Brand Guidelines V2 + client overrides (V2.1).
+ *
+ * 60 / 30 / 10 application rule (REVISED — client-locked):
+ *   60% White / paper        — fresh, dominant body posture
+ *   30% Mist + Void
+ *       + Stardust + Ivory   — structural + warmth accents, distributed
+ *   10% Solar Clay
+ *       + Rammed Earth       — CTAs, eyebrow numerals, italic emphasis only
+ */
+@theme {
+  /* 60% — dominant: fresh white surface */
+  --color-paper: #fbfbf8;          /* near-white with subtle warmth — card surfaces */
+  --color-white: #ffffff;          /* pure white — the dominant body */
+  --color-ivory: #faf8f3;          /* accent surface — warmth-pause moments */
+  --color-stardust: #eee4d8;       /* FIXED hex — demoted to ACCENT role */
+  --color-stardust-soft: #f4ece1;  /* derived lighter tint */
+
+  /* 30% — structural */
+  --color-mist: #77918d;           /* Aerial Mist (sage) — pulled forward */
+  --color-mist-soft: #a6bab6;      /* lighter tint */
+  --color-mist-deep: #5a7672;      /* derived deeper sage for hover */
+  --color-void: #293329;           /* Verdant Void */
+
+  /* 10% — highlight */
+  --color-clay: #c15a27;           /* Solar Clay — CTAs, numerals, italic emphasis */
+  --color-earth: #6a2e0c;          /* FIXED hex — Rammed Earth, hover/deep accent */
+
+  /* Type */
+  --color-charcoal: #3a3532;       /* primary text */
+  --color-charcoal-soft: #5a534e;  /* secondary text */
+  --color-line: #d8cfbf;           /* hairlines on warm surfaces */
+  --color-line-soft: #ece5d7;      /* hairlines on white — almost invisible */
+
+  /* Body surface — fresh white default */
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-charcoal);
+
+  /* Fonts — do not change (Noto Serif + Inter, confirmed) */
+  --font-display: var(--font-noto-serif), "Noto Serif", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --tracking-display: -0.014em;
+  --tracking-eyebrow: 0.22em;
+
+  --shadow-soft: 0 1px 2px rgb(58 53 50 / 0.04), 0 8px 24px rgb(58 53 50 / 0.06);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html,
+body {
+  background: var(--color-white);
+  color: var(--color-charcoal);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Smooth in-page anchor jumps, with a scroll offset that clears the
+   sticky header so headings don't sit under it. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+
+/* Override browser default of font-weight: 700 on heading elements.
+   The brand voice is calm — display type stays at Regular (400) unless
+   a component opts into a heavier weight explicitly. */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 400;
+}
+
+::selection {
+  background: var(--color-clay);
+  color: var(--color-ivory);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: var(--tracking-display);
+}
+
+/* For body-sized serif text (e.g. mid-size editorial pull-quotes). */
+.font-display-body {
+  font-family: var(--font-display);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 400;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-charcoal-soft);
+}
+
+.hairline {
+  border-color: var(--color-line);
+}
+
+/* Unified vertical rhythm. Every section uses .section-padding.
+   No custom mt/pt/pb values across components — keep the cadence intact.
+   Bumped vs. v1 for more breathing room (client direction). */
+.section-padding {
+  padding-block: 6.5rem;
+}
+@media (min-width: 768px) {
+  .section-padding {
+    padding-block: 9rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Display scale — three editorial sizes used by big-serif-title.     */
+/* ------------------------------------------------------------------ */
+
+/* Display sizes use weight 300 (Light) so the giant serif moments feel
+   refined, not dense. Inline italic-clay emphasis runs (rendered by
+   BigSerifTitle) already sit at 300 italic — pair cleanly. */
+.display-mega {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(44px, 7.5vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.display-xl {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(36px, 4.8vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.016em;
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 3.2vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Eyebrow pill — small uppercase capsule used for section labels.    */
+/* ------------------------------------------------------------------ */
+
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.45em 0.95em;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Section divider — full-bleed thin hairline.                        */
+/* ------------------------------------------------------------------ */
+
+.section-divider {
+  position: relative;
+  height: 1px;
+  background: var(--color-line-soft);
+}
+
+/* ------------------------------------------------------------------ */
+/* Grid overlay — subtle 8-col grid lines over coloured sections.     */
+/* Light variant for use over coloured/dark surfaces (white lines).   */
+/* Dark variant for use over light surfaces (charcoal lines).         */
+/* ------------------------------------------------------------------ */
+
+.grid-overlay {
+  position: relative;
+}
+.grid-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(12.5% - 1px),
+    currentColor calc(12.5% - 1px),
+    currentColor 12.5%
+  );
+  opacity: 0.04;
+}
+.grid-overlay--light::before {
+  color: #ffffff;
+}
+.grid-overlay--dark::before {
+  color: var(--color-charcoal);
+}
+
+/* ------------------------------------------------------------------ */
+/* Air-elevated tag — boxed plate utility for corner tagline.         */
+/* Consumer positions it absolutely.                                  */
+/* ------------------------------------------------------------------ */
+
+.air-elevated-tag {
+  display: inline-block;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid currentColor;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Drop-cap — initial-letter for editorial reads.                     */
+/* Apply `.dropcap` to a container; first paragraph's first letter is */
+/* enlarged in Solar Clay serif.                                      */
+/* ------------------------------------------------------------------ */
+
+.dropcap p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-size: 4.6em;
+  line-height: 0.9;
+  float: left;
+  padding: 0.05em 0.18em 0 0;
+  color: var(--color-clay);
+}
+
+/* ------------------------------------------------------------------ */
+/* Hide scrollbars (for marquees, horizontal scroll rails).            */
+/* ------------------------------------------------------------------ */
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Grain — fine grain texture overlay.                                 */
+/* Consumer positions with `position: absolute; inset: 0;             */
+/* pointer-events: none; mix-blend-mode: multiply;` on a child div.   */
+/* ------------------------------------------------------------------ */
+
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-repeat: repeat;
+  opacity: 0.06;
+}
+
+/* ------------------------------------------------------------------ */
+/* Marquee keyframes — used by <Marquee /> (CSS-only infinite scroll). */
+/* Travels -50% because the items list is duplicated 2x for seamless. */
+/* ------------------------------------------------------------------ */
+
+@keyframes quint-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quint-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Image-bleed utilities — break out of container to full viewport.   */
+/* ------------------------------------------------------------------ */
+
+.image-bleed-full {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+.image-bleed-half-right {
+  width: calc(50vw + 50%);
+  margin-right: calc(50% - 50vw);
+}
+
+.image-bleed-half-left {
+  width: calc(50vw + 50%);
+  margin-left: calc(50% - 50vw);
+}
+
+.caption-strip {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  position: relative;
+}
+.caption-strip::before {
+  content: "";
+  display: inline-block;
+  width: 1.25rem;
+  height: 1px;
+  background: var(--color-clay);
+  opacity: 0.7;
+  flex-shrink: 0;
+  position: relative;
+  top: -2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Liquid-glass — Apple-style multi-tone gradient surfaces.            */
+/* Drawn directly from the Brand Guidelines V2 "Thank You" page:       */
+/* clay → ivory → mist, soft blurs, fine grain.                        */
+/* ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------ */
+/* Liquid-glass UI — iOS 26 / macOS Tahoe style frosted-glass chrome   */
+/* for headers, drawers, buttons, chips. Translucent panels with        */
+/* backdrop-blur, a soft inner highlight, a thin hairline edge, and a   */
+/* gentle shadow. Always sits on top of content (header/buttons),       */
+/* never as a section background.                                       */
+/* ------------------------------------------------------------------ */
+
